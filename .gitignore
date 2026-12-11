@@ -1,0 +1,26 @@
+**/bin/
+**/obj/
+**/.azure/
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/demo-settings.local.json
+**/appsettings.*.local.json
+**/secrets.json
+**/.vs/
+**/TestResults/
+*.log
+*.user
+*.suo
+
+# Private keys, certificates and cloud credentials
+*.pem
+*.key
+*.pfx
+*.p12
+**/.aws/
+**/.ssh/
+**/.terraform/
+*.tfstate
+*.tfstate.*

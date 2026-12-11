@@ -1,0 +1,20 @@
+<!-- Configuramos .NET 10 y conservamos las versiones de SDK usadas por las demos. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AssemblyName>CafeLima.ToolsHost</AssemblyName>
+  </PropertyGroup>
+  <!-- Reutilizamos solo la configuracion comun; el archivo local no se publica en Azure. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI.Foundry.Hosting" Version="1.27.0-preview.261030.1" />
+
+    <Compile Include="../shared/DemoSettings.cs" Link="DemoSettings.cs" />
+    <None Include="../shared/demo-settings.local.json" Link="demo-settings.local.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
+          Condition="Exists('../shared/demo-settings.local.json')" />
+
+  </ItemGroup>
+</Project>

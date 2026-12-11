@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: cafe-lima-conf
+# Usamos un proyecto Foundry existente para alojar el agente de Cafe Lima.
+services:
+  existing-project:
+    host: azure.ai.project
+    endpoint: ${FOUNDRY_PROJECT_ENDPOINT}
+  cafe-lima-agent:
+    host: azure.ai.agent
+    uses:
+      - existing-project
+    # Solo Agent se despliega; Caller es un cliente opcional en una carpeta hermana.
+    project: ./Agent
+    language: csharp
+    kind: hosted
+    name: cafe-lima-agent
+    startupCommand: dotnet run --no-launch-profile --project HostedAgent.csproj
+    # Empaquetamos el ejecutable .NET 10 y exponemos el protocolo Responses.
+    codeConfiguration:
+      dependencyResolution: bundled
+      runtime: dotnet_10
+      entryPoint: CafeLima.HostedAgent.dll
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    # Foundry inyecta el endpoint del proyecto y la identidad; elegimos el deployment del modelo.
+    env:
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+infra:
+  provider: microsoft.foundry

@@ -1,0 +1,21 @@
+<!-- Configuramos .NET 10 y conservamos las versiones de SDK usadas por las demos. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+
+  </PropertyGroup>
+  <!-- Reutilizamos solo la configuracion comun; el archivo local no se publica en Azure. -->
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+
+    <Compile Include="../../shared/DemoSettings.cs" Link="DemoSettings.cs" />
+    <None Include="../../shared/demo-settings.local.json" Link="demo-settings.local.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
+          Condition="Exists('../../shared/demo-settings.local.json')" />
+
+  </ItemGroup>
+</Project>
